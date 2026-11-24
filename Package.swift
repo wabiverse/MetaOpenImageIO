@@ -18,8 +18,8 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/wabiverse/MetaTIFF.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaTurboJPEG.git", from: "1.0.0"),
+    .package(url: "https://github.com/wabiverse/MetaTIFF.git", from: "1.0.1"),
+    .package(url: "https://github.com/stackotter/libjpegturbo", from: "0.1.4"),
     .package(url: "https://github.com/wabiverse/MetaRaw.git", from: "1.0.0"),
     .package(url: "https://github.com/wabiverse/MetaPtex.git", from: "1.0.0"),
     .package(url: "https://github.com/wabiverse/MetaOpenVDB.git", from: "1.0.0"),
@@ -36,7 +36,7 @@ let package = Package(
       name: "OpenImageIO",
       dependencies: [
         .product(name: "TIFF", package: "MetaTIFF"),
-        .product(name: "TurboJPEG", package: "MetaTurboJPEG"),
+        .product(name: "JPEGTurbo", package: "libjpegturbo"),
         .product(name: "Raw", package: "MetaRaw"),
         .product(name: "Ptex", package: "MetaPtex"),
         .product(name: "OpenVDB", package: "MetaOpenVDB"),
