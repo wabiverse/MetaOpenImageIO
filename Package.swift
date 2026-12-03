@@ -27,15 +27,15 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/wabiverse/MetaTIFF.git", from: "1.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaTIFF.git", from: "1.0.2"),
     .package(url: "https://github.com/stackotter/libjpegturbo", from: "0.1.4"),
     .package(url: "https://github.com/wabiverse/MetaRaw.git", from: "1.0.0"),
     .package(url: "https://github.com/wabiverse/MetaPtex.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaOpenVDB.git", from: "1.1.0"),
-    .package(url: "https://github.com/wabiverse/MetaImath.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaOpenEXR.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaMicrosoftSTL.git", from: "1.0.0"),
+    .package(url: "https://github.com/wabiverse/MetaOpenVDB.git", from: "1.1.2"),
+    .package(url: "https://github.com/wabiverse/MetaImath.git", from: "1.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaOpenEXR.git", from: "1.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.2"),
+    .package(url: "https://github.com/wabiverse/MetaMicrosoftSTL.git", from: "1.0.1"),
     .package(url: "https://github.com/the-swift-collective/zlib", from: "1.3.3"),
     .package(url: "https://github.com/the-swift-collective/libwebp", from: "1.4.2"),
     .package(url: "https://github.com/the-swift-collective/libpng", from: "1.6.46"),
@@ -86,6 +86,9 @@ let package = Package(
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
         .define("FMT_LIB_EXPORT"),
         .define("FMT_HEADER_ONLY")
+      ],
+      linkerSettings: [
+        .linkedLibrary("shell32", .when(platforms: [.windows])),
       ]
     ),
   ],
